@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/catalogcard.tsx","./src/components/creditsection.tsx","./src/components/gputierpad.tsx","./src/components/liveterminaldemo.tsx","./src/components/sakugabutton.tsx","./src/components/sakugatoggle.tsx","./src/data/catalog.ts","./src/lib/sakugafx.ts"],"version":"5.8.3"}

@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+:root {
+  /* Swiss-Tokyo Industrial Spec-Sheet Palette — zero purple, zero beige/brass slop */
+  --paper: #f3f4f1;
+  --paper-alt: #e9ece6;
+  --card: #ffffff;
+  --ink: #101214;
+  --graphite: #4b525a;
+  --muted: #687078;
+  --shade: #d2d7d0;
+  --rule: #c5cbc3;
+  --accent: #d92b12;
+  --accent-deep: #b5210c;
+  --accent-soft: #fbe9e6;
+
+  /* Typography */
+  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Sakuga control tokens */
+  --sk-r: 12px;
+  --sk-bw: 2.5px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(16, 18, 20, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 18, 20, 0.038) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Subtle fixed drafting-paper grain (GPU-safe fixed overlay) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Sakuga Global Canvas Overlay */
+canvas.sakuga-fx-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Sakuga Button System */
+.sakuga-wrap {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  vertical-align: middle;
+}
+
+.sakuga-back {
+  position: absolute;
+  left: -130px;
+  top: -130px;
+  width: calc(100% + 260px);
+  height: calc(100% + 260px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.sakuga-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border: var(--sk-bw) solid var(--ink);
+  border-radius: var(--sk-r);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  box-shadow: 5px 6px 0 var(--shade);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  will-change: transform;
+  transition: background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sakuga-btn:hover:not(:disabled) {
+  box-shadow: 5px 6px 0 var(--ink);
+}
+
+.sakuga-btn:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sakuga-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Primary hero / accent variant */
+.sakuga-btn--primary {
+  padding: 13px 26px;
+  font-size: 16px;
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 5px 6px 0 var(--ink);
+}
+
+.sakuga-btn--primary:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+/* Secondary architectural variant */
+.sakuga-btn--secondary {
+  padding: 13px 24px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 4px 5px 0 var(--shade);
+}
+
+.sakuga-btn--secondary:hover:not(:disabled) {
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+/* Compact secondary (card actions / Open / Copy link) */
+.sakuga-btn--compact {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-width: 2px;
+  border-radius: 9px;
+  box-shadow: 3px 3px 0 var(--shade);
+}
+
+.sakuga-btn--compact:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Copy command button inside dark CLI console */
+.sakuga-btn--copy {
+  padding: 7px 13px;
+  font-size: 12px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-width: 2px;
+  border-radius: 8px;
+  border-color: #ffffff;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.sakuga-btn--copy:hover:not(:disabled) {
+  background: #f3f4f1;
+  box-shadow: 3px 3px 0 #ffffff;
+}
+
+.sakuga-btn--copy.is-copied,
+.sakuga-btn--copy.is-copied:hover:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 2px 2px 0 #ffffff;
+}
+
+/* Sakuga 190ms Impact Frame Inversion */
+.sakuga-btn.inv {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+  border-color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.sakuga-btn--copy.inv {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Spring-driven completion checkmark */
+.sakuga-ok {
+  display: inline-block;
+  width: calc(var(--ok, 0) * 18px);
+  height: 14px;
+  margin-left: calc(var(--ok, 0) * 2px);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(var(--ok, 0));
+  flex-shrink: 0;
+}
+
+.sakuga-btn--primary .sakuga-ok {
+  stroke: #ffffff;
+}
+
+/* Architectural Card Shell */
+.spec-card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--shade);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spec-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 7px 0 var(--ink);
+}
+
+/* Dark Command Scrollbar */
+.cmd-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #4b525a #101214;
+}
+
+.cmd-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+
+.cmd-scroll::-webkit-scrollbar-track {
+  background: #101214;
+}
+
+.cmd-scroll::-webkit-scrollbar-thumb {
+  background: #4b525a;
+  border-radius: 999px;
+}
+
+/* Marquee Ticker (max 1 per page) */
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 54s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Blinking Terminal Cursor */
+@keyframes blink-cursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink-cursor 1s steps(1) infinite;
+}
+
+/* Card entrance stagger */
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-enter {
+  animation: card-reveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker-track,
+  .cursor-blink,
+  .card-enter {
+    animation: none !important;
+  }
+  .spec-card:hover {
+    transform: none;
+  }
+}
