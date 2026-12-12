@@ -3,10 +3,12 @@ import {
   ArrowDown,
   Cpu,
   Info,
+  LockKey,
   MagnifyingGlass,
   SealCheck,
   X,
 } from '@phosphor-icons/react';
+import { GATE_CONFIG } from './config/gateConfig';
 import {
   CATALOG_ENTRIES,
   FILTER_DEFINITIONS,
@@ -23,6 +25,7 @@ import { LiveTerminalDemo } from './components/LiveTerminalDemo';
 import { GpuTierPad } from './components/GpuTierPad';
 import { CatalogCard } from './components/CatalogCard';
 import { CreditSection } from './components/CreditSection';
+import { UnlockGate } from './components/UnlockGate';
 
 interface FilterPillProps {
   label: string;
@@ -96,9 +99,37 @@ function FilterPill({ label, count, active, onClick }: FilterPillProps) {
 }
 
 export default function App() {
+  const [unlocked, setUnlocked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(GATE_CONFIG.storageKey) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [vfxEnabled, setVfxEnabled] = useState(true);
+
+  const handleUnlock = () => {
+    try {
+      localStorage.setItem(GATE_CONFIG.storageKey, 'true');
+    } catch {
+      // ignore storage errors
+    }
+    setUnlocked(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleRelock = () => {
+    try {
+      localStorage.removeItem(GATE_CONFIG.storageKey);
+      localStorage.removeItem(GATE_CONFIG.followStorageKey);
+    } catch {
+      // ignore storage errors
+    }
+    setUnlocked(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     setSakugaVfxEnabled(vfxEnabled);
@@ -153,6 +184,18 @@ export default function App() {
           </a>
 
           <div className="flex items-center gap-3 sm:gap-5">
+            {unlocked && (
+              <button
+                type="button"
+                onClick={handleRelock}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-[#FFFFFF] border-2 border-[#101214] shadow-[2px_2px_0_#D2D7D0] hover:shadow-[2px_2px_0_#D92B12] font-mono-tech text-[11px] font-bold text-[#101214] cursor-pointer transition-shadow"
+                title="Reset unlock state to preview the gate again"
+              >
+                <LockKey size={13} weight="bold" className="text-[#D92B12]" />
+                <span className="hidden sm:inline">Lock Gate</span>
+              </button>
+            )}
+
             <div className="hidden md:flex items-center gap-4 font-mono-tech text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#4B525A]">
               <span>20 picks</span>
               <span className="text-[#C5CBC3]">/</span>
@@ -187,7 +230,11 @@ export default function App() {
       </header>
 
       <main className="flex-1">
-        {/* HERO SECTION — Fits cleanly in 1440x900 desktop viewport */}
+        {!unlocked ? (
+          <UnlockGate onUnlock={handleUnlock} />
+        ) : (
+          <>
+            {/* HERO SECTION — Fits cleanly in 1440x900 desktop viewport */}
         <section className="max-w-[1260px] mx-auto px-4 sm:px-7 pt-9 sm:pt-12 lg:pt-14 pb-10 sm:pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Column: Value Prop + Sakuga CTAs + Hardware Stats */}
@@ -464,6 +511,8 @@ export default function App() {
             <CreditSection />
           </div>
         </section>
+          </>
+        )}
       </main>
 
       {/* Footer */}

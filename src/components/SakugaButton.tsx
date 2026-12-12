@@ -40,6 +40,7 @@ export interface SakugaButtonProps {
   isCopied?: boolean;
   /** Play manga SFX on primary click (default true for primary) */
   playSfx?: boolean;
+  fullWidth?: boolean;
 }
 
 export function SakugaButton({
@@ -57,6 +58,7 @@ export function SakugaButton({
   doneSignal = 0,
   isCopied = false,
   playSfx = true,
+  fullWidth = false,
 }: SakugaButtonProps) {
   const controlRef = useRef<HTMLElement | null>(null);
   const backCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -270,7 +272,7 @@ export function SakugaButton({
   );
 
   return (
-    <span className="sakuga-wrap">
+    <span className={`sakuga-wrap ${fullWidth ? 'w-full' : ''}`}>
       {hasBackLayer && <canvas ref={backCanvasRef} className="sakuga-back" aria-hidden="true" />}
       {href ? (
         <a
@@ -288,7 +290,7 @@ export function SakugaButton({
           onPointerCancel={handleRelease}
           onBlur={handleRelease}
           onClick={handleClick}
-          className={`sakuga-btn ${variantClass} ${className}`}
+          className={`sakuga-btn ${variantClass} ${fullWidth ? 'w-full' : ''} ${className}`}
         >
           {content}
         </a>
@@ -308,7 +310,7 @@ export function SakugaButton({
           onPointerCancel={handleRelease}
           onBlur={handleRelease}
           onClick={handleClick}
-          className={`sakuga-btn ${variantClass} ${className}`}
+          className={`sakuga-btn ${variantClass} ${fullWidth ? 'w-full' : ''} ${className}`}
         >
           {content}
         </button>
