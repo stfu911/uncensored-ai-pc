@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, LinkSimple, WarningCircle } from '@phosphor-icons/react';
+import {
+  ArrowUpRight,
+  BookOpenText,
+  CaretDown,
+  Check,
+  Copy,
+  LinkSimple,
+  Sparkle,
+  WarningCircle,
+} from '@phosphor-icons/react';
 import type { CatalogEntry } from '../data/catalog';
+import { INSTALL_GUIDES } from '../data/installGuides';
 import { SakugaButton } from './SakugaButton';
 
 async function copyToClipboard(text: string): Promise<boolean> {
@@ -30,21 +40,32 @@ async function copyToClipboard(text: string): Promise<boolean> {
 interface CatalogCardProps {
   entry: CatalogEntry;
   index: number;
+  forceGuideOpen?: boolean;
 }
 
-export function CatalogCard({ entry, index }: CatalogCardProps) {
+export function CatalogCard({ entry, index, forceGuideOpen = false }: CatalogCardProps) {
   const [cmdCopied, setCmdCopied] = useState(false);
   const [cmdDoneSignal, setCmdDoneSignal] = useState(0);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [copiedStepIdx, setCopiedStepIdx] = useState<number | null>(null);
   const cmdTimer = useRef<number | null>(null);
   const linkTimer = useRef<number | null>(null);
+  const stepTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    setGuideOpen(forceGuideOpen);
+  }, [forceGuideOpen]);
 
   useEffect(() => {
     return () => {
       if (cmdTimer.current) window.clearTimeout(cmdTimer.current);
       if (linkTimer.current) window.clearTimeout(linkTimer.current);
+      if (stepTimer.current) window.clearTimeout(stepTimer.current);
     };
   }, []);
+
+  const guide = INSTALL_GUIDES[entry.id];
 
   const handleCopyCommand = async () => {
     await copyToClipboard(entry.command);
@@ -59,6 +80,13 @@ export function CatalogCard({ entry, index }: CatalogCardProps) {
     setLinkCopied(true);
     if (linkTimer.current) window.clearTimeout(linkTimer.current);
     linkTimer.current = window.setTimeout(() => setLinkCopied(false), 1650);
+  };
+
+  const handleCopyStepCmd = async (stepIdx: number, cmd: string) => {
+    await copyToClipboard(cmd);
+    setCopiedStepIdx(stepIdx);
+    if (stepTimer.current) window.clearTimeout(stepTimer.current);
+    stepTimer.current = window.setTimeout(() => setCopiedStepIdx(null), 1600);
   };
 
   const badgeStyle =
@@ -170,7 +198,7 @@ export function CatalogCard({ entry, index }: CatalogCardProps) {
         </dl>
       </div>
 
-      {/* Bottom Interactive Zone: Recessed CLI Console + Sakuga Actions */}
+      {/* Bottom Interactive Zone: Recessed CLI Console + Sakuga Actions + Beginner Install Guide */}
       <div className="space-y-3 pt-1">
         <div className="flex items-center gap-2.5 bg-[#101214] text-[#F3F4F1] rounded-[10px] pl-3.5 pr-2 py-2 border-2 border-[#101214]">
           <span className="font-mono-tech text-[13px] font-bold text-[#D92B12] select-none shrink-0">
@@ -217,9 +245,7 @@ export function CatalogCard({ entry, index }: CatalogCardProps) {
               isCopied={linkCopied}
               ariaLabel={`Copy link for ${entry.name}`}
               className={
-                linkCopied
-                  ? '!bg-[#101214] !text-[#FFFFFF] !border-[#101214]'
-                  : ''
+                linkCopied ? '!bg-[#101214] !text-[#FFFFFF] !border-[#101214]' : ''
               }
             >
               <span className="inline-flex items-center gap-1.5">
@@ -237,6 +263,126 @@ export function CatalogCard({ entry, index }: CatalogCardProps) {
             {entry.host}
           </span>
         </div>
+
+        {/* Beginner Step-by-Step Install Guide Accordion */}
+        {guide && (
+          <div className="pt-2 border-t border-dashed border-[#C5CBC3]">
+            <button
+              type="button"
+              onClick={() => setGuideOpen((open) => !open)}
+              aria-expanded={guideOpen}
+              className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[10px] border-2 text-left cursor-pointer transition-colors ${
+                guideOpen
+                  ? 'bg-[#101214] text-[#FFFFFF] border-[#101214]'
+                  : 'bg-[#F3F4F1] hover:bg-[#E9ECE6] text-[#101214] border-[#101214]'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2 min-w-0">
+                <BookOpenText
+                  size={16}
+                  weight="bold"
+                  className="text-[#D92B12] shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="font-display text-[13px] font-extrabold tracking-[-0.01em] truncate">
+                  {guideOpen ? 'Hide beginner install guide' : 'New to code? Step-by-step install guide'}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-2 shrink-0">
+                <span
+                  className={`hidden sm:inline-block font-mono-tech text-[10px] font-bold uppercase tracking-[0.06em] px-2 py-0.5 rounded-[4px] ${
+                    guideOpen
+                      ? 'bg-[#2B3036] text-[#F3F4F1]'
+                      : 'bg-[#FFFFFF] text-[#4B525A] border border-[#C5CBC3]'
+                  }`}
+                >
+                  {guide.difficulty}
+                </span>
+                <CaretDown
+                  size={15}
+                  weight="bold"
+                  className={`transition-transform duration-200 ${guideOpen ? 'rotate-180 text-[#D92B12]' : ''}`}
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
+
+            {guideOpen && (
+              <div className="mt-2.5 rounded-[11px] bg-[#F3F4F1] border-2 border-[#101214] p-4 space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-dashed border-[#C5CBC3]">
+                  <div className="text-[12.5px] font-medium text-[#2B3036]">
+                    <span className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#687078] mr-1.5">
+                      YOU NEED:
+                    </span>
+                    {guide.prereq}
+                  </div>
+                </div>
+
+                <ol className="space-y-3 m-0 p-0 list-none">
+                  {guide.steps.map((step, sIdx) => (
+                    <li key={step.title} className="flex items-start gap-2.5">
+                      <span className="font-mono-tech text-[10.5px] font-bold w-6 h-6 rounded-[6px] bg-[#101214] text-[#FFFFFF] flex items-center justify-center shrink-0 mt-0.5">
+                        {String(sIdx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[13.5px] font-bold text-[#101214] leading-snug">
+                          {step.title}
+                        </div>
+                        <p className="text-[12.5px] font-medium text-[#4B525A] leading-relaxed mt-0.5 mb-0">
+                          {step.detail}
+                        </p>
+                        {step.cmd && (
+                          <div className="mt-1.5 flex items-center gap-2 bg-[#FFFFFF] border border-[#101214] rounded-[7px] pl-2.5 pr-1.5 py-1">
+                            <code className="cmd-scroll flex-1 overflow-x-auto whitespace-nowrap font-mono-tech text-[11.5px] font-semibold text-[#101214]">
+                              {step.cmd}
+                            </code>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyStepCmd(sIdx, step.cmd!)}
+                              aria-label={`Copy step ${sIdx + 1} command`}
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] font-mono-tech text-[10.5px] font-bold border cursor-pointer shrink-0 transition-colors ${
+                                copiedStepIdx === sIdx
+                                  ? 'bg-[#D92B12] text-[#FFFFFF] border-[#101214]'
+                                  : 'bg-[#F3F4F1] text-[#101214] border-[#C5CBC3] hover:border-[#101214]'
+                              }`}
+                            >
+                              {copiedStepIdx === sIdx ? (
+                                <>
+                                  <Check size={11} weight="bold" />
+                                  <span>Copied</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy size={11} weight="bold" />
+                                  <span>Copy</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+
+                {guide.noCodeAlt && (
+                  <div className="rounded-[9px] bg-[#FFFFFF] border border-[#101214] px-3 py-2.5 flex items-start gap-2">
+                    <Sparkle
+                      size={15}
+                      weight="fill"
+                      className="text-[#D92B12] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <p className="text-[12px] font-medium text-[#2B3036] leading-relaxed m-0">
+                      <strong className="font-bold text-[#101214]">Zero-terminal tip: </strong>
+                      {guide.noCodeAlt}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

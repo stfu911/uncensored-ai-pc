@@ -23,6 +23,7 @@ import { LiveTerminalDemo } from './components/LiveTerminalDemo';
 import { GpuTierPad } from './components/GpuTierPad';
 import { CatalogCard } from './components/CatalogCard';
 import { CreditSection } from './components/CreditSection';
+import { CoinCaBanner } from './components/CoinCaBanner';
 
 interface FilterPillProps {
   label: string;
@@ -99,6 +100,7 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [vfxEnabled, setVfxEnabled] = useState(true);
+  const [showAllGuides, setShowAllGuides] = useState(false);
 
   useEffect(() => {
     setSakugaVfxEnabled(vfxEnabled);
@@ -187,8 +189,11 @@ export default function App() {
       </header>
 
       <main className="flex-1">
+        {/* OFFICIAL COIN / CA STRIP */}
+        <CoinCaBanner />
+
         {/* HERO SECTION — Fits cleanly in 1440x900 desktop viewport */}
-        <section className="max-w-[1260px] mx-auto px-4 sm:px-7 pt-9 sm:pt-12 lg:pt-14 pb-10 sm:pb-12">
+        <section className="max-w-[1260px] mx-auto px-4 sm:px-7 pt-6 sm:pt-8 lg:pt-9 pb-10 sm:pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Column: Value Prop + Sakuga CTAs + Hardware Stats */}
             <div className="lg:col-span-6 flex flex-col justify-between">
@@ -349,6 +354,14 @@ export default function App() {
             {/* Tactile Sakuga Switches + Instant Search */}
             <div className="flex flex-wrap items-center gap-5 sm:gap-6">
               <SakugaToggle
+                checked={showAllGuides}
+                onChange={setShowAllGuides}
+                label="Install guides"
+                caption={showAllGuides ? 'All 20 open' : 'New to code?'}
+                size="sm"
+              />
+
+              <SakugaToggle
                 checked={isModelsOnly}
                 onChange={handleToggleModelsOnly}
                 label="Models only"
@@ -423,9 +436,14 @@ export default function App() {
 
           {/* 2-Column Catalog Card Grid */}
           {visibleEntries.length > 0 ? (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
               {visibleEntries.map((entry, idx) => (
-                <CatalogCard key={entry.id} entry={entry} index={idx} />
+                <CatalogCard
+                  key={entry.id}
+                  entry={entry}
+                  index={idx}
+                  forceGuideOpen={showAllGuides}
+                />
               ))}
             </div>
           ) : (
