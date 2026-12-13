@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
-  Cpu,
   Info,
   MagnifyingGlass,
   SealCheck,
@@ -146,9 +145,13 @@ export default function App() {
             href="#top"
             className="inline-flex items-center gap-2.5 text-[#101214] no-underline group shrink-0"
           >
-            <span className="inline-flex items-center justify-center w-7 h-7 rounded-[7px] bg-[#101214] text-[#FFFFFF] border border-[#101214] shadow-[2px_2px_0_#D92B12]">
-              <Cpu size={16} weight="bold" />
-            </span>
+            <img
+              src="/logo.jpg"
+              alt="Uncensored AI PC logo"
+              width={32}
+              height={32}
+              className="w-8 h-8 rounded-[8px] object-cover border-2 border-[#101214] shadow-[2px_2px_0_#D92B12] shrink-0"
+            />
             <span className="font-display text-[15px] sm:text-[16px] font-black uppercase tracking-[-0.02em]">
               {SITE_META.brand}
             </span>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <rect width="256" height="256" rx="28" fill="#101214" />
+  <!-- Top pins -->
+  <rect x="94" y="50" width="12" height="20" fill="#F3F4F1" />
+  <rect x="122" y="50" width="12" height="20" fill="#F3F4F1" />
+  <rect x="150" y="50" width="12" height="20" fill="#F3F4F1" />
+  <!-- Bottom pins -->
+  <rect x="94" y="186" width="12" height="20" fill="#F3F4F1" />
+  <rect x="122" y="186" width="12" height="20" fill="#F3F4F1" />
+  <rect x="150" y="186" width="12" height="20" fill="#F3F4F1" />
+  <!-- Left pins -->
+  <rect x="50" y="94" width="20" height="12" fill="#F3F4F1" />
+  <rect x="50" y="122" width="20" height="12" fill="#F3F4F1" />
+  <rect x="50" y="150" width="20" height="12" fill="#F3F4F1" />
+  <!-- Right pins -->
+  <rect x="186" y="94" width="20" height="12" fill="#F3F4F1" />
+  <rect x="186" y="122" width="20" height="12" fill="#F3F4F1" />
+  <rect x="186" y="150" width="20" height="12" fill="#F3F4F1" />
+  <!-- Broken Microchip Frame (diagonal unlock cut at top-right) -->
+  <path
+    d="M70 70H174L162 82H82V174H174V94L186 82V186H70V70Z"
+    fill="#F3F4F1"
+  />
+  <!-- Signal Red Terminal Prompt >_ -->
+  <path
+    d="M103 102L131 128L103 154L95 146L115 128L95 110L103 102Z"
+    fill="#D92B12"
+  />
+  <rect x="128" y="145" width="33" height="11" fill="#D92B12" />
+</svg>

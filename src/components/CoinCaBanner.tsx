@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Coins, Copy, ChartLineUp } from '@phosphor-icons/react';
+import { ArrowUpRight, Check, Copy, ChartLineUp } from '@phosphor-icons/react';
 import { COIN_CONFIG } from '../config/coinConfig';
 import { SakugaButton } from './SakugaButton';
 
@@ -59,9 +59,13 @@ export function CoinCaBanner() {
       <div className="bg-[#FFFFFF] border-2 border-[#101214] rounded-[14px] p-3.5 sm:p-4 shadow-[5px_5px_0_#101214] flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
         {/* Left: Coin Identity & Status */}
         <div className="flex items-center gap-3 shrink-0">
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-[9px] bg-[#101214] text-[#FFFFFF] border border-[#101214] shadow-[2px_2px_0_#D92B12] shrink-0">
-            <Coins size={19} weight="bold" className="text-[#D92B12]" />
-          </span>
+          <img
+            src="/logo.jpg"
+            alt={`${COIN_CONFIG.ticker} logo`}
+            width={40}
+            height={40}
+            className="w-10 h-10 rounded-[10px] object-cover border-2 border-[#101214] shadow-[2px_2px_0_#D92B12] shrink-0"
+          />
           <div className="leading-tight">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-display text-[15px] sm:text-[16px] font-black tracking-[-0.02em] text-[#101214]">
