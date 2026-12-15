@@ -92,9 +92,15 @@ export function CatalogCard({ entry, index, forceGuideOpen = false }: CatalogCar
   const badgeStyle =
     entry.kind === 'abliterated'
       ? 'bg-[#D92B12] text-[#FFFFFF] border-[#101214]'
-      : entry.kind === 'finetune'
-        ? 'bg-[#101214] text-[#FFFFFF] border-[#101214]'
-        : 'bg-[#E9ECE6] text-[#101214] border-[#101214]';
+      : entry.kind === 'coding'
+        ? 'bg-[#101214] text-[#FBE9E6] border-[#101214]'
+        : entry.kind === 'media'
+          ? 'bg-[#FBE9E6] text-[#B5210C] border-[#D92B12]'
+          : entry.kind === 'voice'
+            ? 'bg-[#E6ECE5] text-[#101214] border-[#101214]'
+            : entry.kind === 'finetune'
+              ? 'bg-[#101214] text-[#FFFFFF] border-[#101214]'
+              : 'bg-[#E9ECE6] text-[#101214] border-[#101214]';
 
   return (
     <article

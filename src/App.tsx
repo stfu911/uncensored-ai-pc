@@ -8,6 +8,7 @@ import {
 } from '@phosphor-icons/react';
 import {
   CATALOG_ENTRIES,
+  CATALOG_STATS,
   FILTER_DEFINITIONS,
   GPU_TIERS,
   MODEL_TICKER_NAMES,
@@ -23,6 +24,7 @@ import { GpuTierPad } from './components/GpuTierPad';
 import { CatalogCard } from './components/CatalogCard';
 import { CreditSection } from './components/CreditSection';
 import { CoinCaBanner } from './components/CoinCaBanner';
+import { PlaybookSection } from './components/PlaybookSection';
 
 interface FilterPillProps {
   label: string;
@@ -159,9 +161,14 @@ export default function App() {
 
           <div className="flex items-center gap-3 sm:gap-5">
             <div className="hidden md:flex items-center gap-4 font-mono-tech text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#4B525A]">
-              <span>20 picks</span>
+              <span>{CATALOG_STATS.total} picks</span>
               <span className="text-[#C5CBC3]">/</span>
-              <span>runs offline</span>
+              <a
+                href="#guides"
+                className="text-[#101214] hover:text-[#D92B12] transition-colors no-underline font-bold"
+              >
+                Playbook &amp; Guides
+              </a>
               <span className="text-[#C5CBC3]">/</span>
               <span className="inline-flex items-center gap-1.5 text-[#101214]">
                 <span className="w-2 h-2 rounded-full bg-[#D92B12] inline-block" />
@@ -239,10 +246,10 @@ export default function App() {
                 <SakugaButton
                   variant="secondary"
                   onClick={() => {
-                    jumpToListWithFilter('t8', 320);
+                    document.getElementById('guides')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
-                  What fits 8 GB
+                  Beginner Playbook
                 </SakugaButton>
               </div>
 
@@ -250,7 +257,7 @@ export default function App() {
               <div className="grid grid-cols-3 border-2 border-[#101214] rounded-[12px] bg-[#FFFFFF] shadow-[5px_5px_0_#D2D7D0] overflow-hidden divide-x-2 divide-[#101214]">
                 <div className="px-4 py-3.5">
                   <div className="font-display text-[26px] sm:text-[30px] font-black tracking-[-0.03em] leading-none text-[#101214]">
-                    13
+                    {CATALOG_STATS.models}
                   </div>
                   <div className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#687078] mt-1.5">
                     Models
@@ -258,7 +265,7 @@ export default function App() {
                 </div>
                 <div className="px-4 py-3.5">
                   <div className="font-display text-[26px] sm:text-[30px] font-black tracking-[-0.03em] leading-none text-[#101214]">
-                    7
+                    {CATALOG_STATS.appsAndTools}
                   </div>
                   <div className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#687078] mt-1.5">
                     Apps &amp; tools
@@ -360,7 +367,7 @@ export default function App() {
                 checked={showAllGuides}
                 onChange={setShowAllGuides}
                 label="Install guides"
-                caption={showAllGuides ? 'All 20 open' : 'New to code?'}
+                caption={showAllGuides ? `All ${CATALOG_STATS.total} open` : 'New to code?'}
                 size="sm"
               />
 
@@ -368,7 +375,7 @@ export default function App() {
                 checked={isModelsOnly}
                 onChange={handleToggleModelsOnly}
                 label="Models only"
-                caption="Hide 7 runners"
+                caption={`Hide ${CATALOG_STATS.appsAndTools} apps`}
                 size="sm"
               />
 
@@ -400,7 +407,7 @@ export default function App() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Gemma, Qwen, Ollama..."
+                    placeholder="Qwen, DeepSeek, Chroma, Wan..."
                     className="w-full bg-[#FFFFFF] border-2 border-[#101214] rounded-[9px] pl-9 pr-8 py-1.5 text-[13.5px] font-medium text-[#101214] placeholder:text-[#687078] shadow-[3px_3px_0_#D2D7D0] focus:outline-none focus:border-[#D92B12] focus:shadow-[3px_3px_0_#D92B12] transition-shadow"
                   />
                   {searchQuery && (
@@ -455,7 +462,8 @@ export default function App() {
                 No matching models or tools
               </p>
               <p className="text-[14.5px] text-[#4B525A] mb-6">
-                Nothing matched &ldquo;{searchQuery}&rdquo; under the current filter. Reset to see all 20 picks.
+                Nothing matched &ldquo;{searchQuery}&rdquo; under the current filter. Reset to see all{' '}
+                {CATALOG_STATS.total} picks.
               </p>
               <SakugaButton
                 variant="secondary"
@@ -479,11 +487,14 @@ export default function App() {
               {SITE_META.noteBody}
             </p>
           </aside>
+        </section>
 
-          {/* Curator Credit Card for awful (@itsawful911) */}
-          <div className="mt-8">
-            <CreditSection />
-          </div>
+        {/* INTERACTIVE LOCAL UNCENSORED AI PLAYBOOK & FIELD GUIDES */}
+        <PlaybookSection onSelectFilter={(filter) => setActiveFilter(filter)} />
+
+        {/* Curator Credit Card for awful (@itsawful911) */}
+        <section className="max-w-[1260px] mx-auto px-4 sm:px-7 pb-14">
+          <CreditSection />
         </section>
       </main>
 
