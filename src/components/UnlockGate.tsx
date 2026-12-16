@@ -10,7 +10,7 @@ import {
   WarningCircle,
 } from '@phosphor-icons/react';
 import { GATE_CONFIG, validatePastedPostUrl } from '../config/gateConfig';
-import { CATALOG_ENTRIES, GPU_TIERS, SITE_META } from '../data/catalog';
+import { CATALOG_ENTRIES, CATALOG_STATS, GPU_TIERS, SITE_META } from '../data/catalog';
 import { SakugaButton } from './SakugaButton';
 
 interface UnlockGateProps {
@@ -90,7 +90,7 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
           <div className="grid grid-cols-3 border-2 border-[#101214] rounded-[12px] bg-[#FFFFFF] shadow-[5px_5px_0_#D2D7D0] overflow-hidden divide-x-2 divide-[#101214]">
             <div className="px-4 py-3.5">
               <div className="font-display text-[26px] sm:text-[30px] font-black tracking-[-0.03em] leading-none text-[#101214]">
-                13
+                {CATALOG_STATS.models}
               </div>
               <div className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#687078] mt-1.5">
                 Models
@@ -98,7 +98,7 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
             </div>
             <div className="px-4 py-3.5">
               <div className="font-display text-[26px] sm:text-[30px] font-black tracking-[-0.03em] leading-none text-[#101214]">
-                7
+                {CATALOG_STATS.appsAndTools}
               </div>
               <div className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#687078] mt-1.5">
                 Apps &amp; tools
@@ -144,10 +144,10 @@ export function UnlockGate({ onUnlock }: UnlockGateProps) {
               ))}
               <div className="col-span-2 flex items-center justify-between px-3 py-2.5 rounded-[8px] bg-[#101214] text-[#FFFFFF]">
                 <span className="font-mono-tech text-[11.5px] font-semibold">
-                  Ollama · LM Studio · llama.cpp · Heretic · KoboldCpp · Jan · Open WebUI
+                  Ollama · LM Studio · llama.cpp · Heretic · jailbreak-ai · ComfyUI · Stability Matrix
                 </span>
                 <span className="font-mono-tech text-[11px] font-bold text-[#D92B12] shrink-0 ml-2">
-                  7 TOOLS
+                  {CATALOG_STATS.appsAndTools} TOOLS
                 </span>
               </div>
             </div>

@@ -9,7 +9,7 @@ export interface GateAccount {
 }
 
 export const GATE_CONFIG = {
-  requiredPostUrl: 'https://x.com/Forhanvv/status/2131867943646765567',
+  requiredPostUrl: 'https://x.com/Forhanvv/status/2133116546377794026',
   account: {
     id: 'forhanvv',
     displayName: 'Forha',
@@ -19,8 +19,8 @@ export const GATE_CONFIG = {
     bio: 'Follow @Forhanvv on X to unlock',
     verified: true,
   } as GateAccount,
-  storageKey: 'uncensored_ai_pc_unlocked_v1',
-  followStorageKey: 'uncensored_ai_pc_follow_v1',
+  storageKey: 'uncensored_ai_pc_unlocked_v2',
+  followStorageKey: 'uncensored_ai_pc_follow_v2',
 } as const;
 
 const STATUS_URL_REGEX =
