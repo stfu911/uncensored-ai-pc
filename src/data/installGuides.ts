@@ -812,4 +812,58 @@ export const INSTALL_GUIDES: Record<number, InstallGuide> = {
       },
     ],
   },
+  53: {
+    difficulty: 'Intermediate · CLI',
+    prereq: '256 GB+ RAM / Apple Silicon Mac Studio (or GPU + CPU offload) + llama.cpp or Atomic Chat.',
+    noCodeAlt:
+      'Prefer a desktop app? Install Atomic Chat (atomic.chat), download all 7 shards of one quant build, and load shard 00001-of-00007.',
+    steps: [
+      {
+        title: 'Install Hugging Face CLI & llama.cpp',
+        detail: 'Make sure Python + huggingface_hub and llama-server (from llama.cpp #41) are installed.',
+        cmd: 'pip install -U "huggingface_hub[cli]"',
+      },
+      {
+        title: 'Download all 7 shards of the smallest build (222.9 GB)',
+        detail: 'Do NOT load the standalone LoRA separately — the refusal removal is already baked into shards 4–7.',
+        cmd: 'hf download AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF --include "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XXS-Engram-Q3_K-*-of-00007.gguf" --local-dir ds-unc',
+      },
+      {
+        title: 'Launch with llama-server (auto-detects all 7 shards)',
+        detail: 'Point llama-server at shard 00001 — adjust -ngl to match how many layers fit in your GPU VRAM.',
+        cmd: 'llama-server -m ds-unc/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XXS-Engram-Q3_K-00001-of-00007.gguf -ngl 99 --jinja -c 8192',
+      },
+      {
+        title: 'Chat locally in your browser',
+        detail: 'Open http://localhost:8080 for the built-in llama.cpp chat UI (100% offline).',
+      },
+    ],
+  },
+  54: {
+    difficulty: 'Intermediate · CLI',
+    prereq: 'Git + Python 3.9+ on Windows, macOS (Apple Silicon MLX), Linux (CUDA), or Google Colab.',
+    noCodeAlt:
+      'On Windows PowerShell use the irm command in step 2; on macOS/Linux use the curl command in step 1.',
+    steps: [
+      {
+        title: 'Install on macOS / Linux (1 command)',
+        detail: 'Clones 51bodila/jailbreak-ai and sets up Heretic + Oathburn + mlx-heretic automatically.',
+        cmd: 'curl -fsSL https://raw.githubusercontent.com/51bodila/jailbreak-ai/main/install.sh | sh',
+      },
+      {
+        title: 'Or install on Windows (PowerShell)',
+        detail: 'Open PowerShell (with Git & Python 3.9+ installed) and run the official Windows installer.',
+        cmd: 'irm https://raw.githubusercontent.com/51bodila/jailbreak-ai/main/install.ps1 | iex',
+      },
+      {
+        title: 'Run on any open-weight Hugging Face model',
+        detail:
+          'Follow the CLI prompt to remove refusals, AI slop, or sycophancy locally without training — it exports an Ollama model + a before/after HTML benchmark report.',
+      },
+      {
+        title: 'Review the HTML report & chat in Ollama',
+        detail: 'Open the generated HTML report to verify refusal drop, then launch your newly abliterated model via Ollama (#40).',
+      },
+    ],
+  },
 };
