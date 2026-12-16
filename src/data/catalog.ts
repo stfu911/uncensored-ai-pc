@@ -70,7 +70,7 @@ export const SITE_META = {
   noteBody:
     'VRAM is for the Q4_K_M file with a normal context window. No dedicated GPU? Most text models also run from system RAM (just slower), and Apple Silicon Macs share Unified Memory directly as VRAM. Ollama and llama.cpp commands pull straight from Hugging Face.',
   legal:
-    '© 2026 Uncensored AI (uncensoredai.site). Open-weight models update fast — check the repo before downloading. Use locally and responsibly.',
+    '© 2026 Uncensored AI (uncensoredaipc.com). Open-weight models update fast — check the repo before downloading. Use locally and responsibly.',
   credit: {
     displayName: 'awful',
     handle: '@itsawful911',
