@@ -9,7 +9,7 @@ export interface GateAccount {
 }
 
 export const GATE_CONFIG = {
-  requiredPostUrl: 'https://x.com/Forhanvv/status/2133116546377794026',
+  requiredPostUrl: 'https://x.com/Forhanix/status/2133223159109452260',
   account: {
     id: 'forhanvv',
     displayName: 'Forha',
@@ -19,7 +19,7 @@ export const GATE_CONFIG = {
     bio: 'Follow @Forhanvv on X to unlock',
     verified: true,
   } as GateAccount,
-  storageKey: 'uncensored_ai_pc_unlocked_v2',
+  storageKey: 'uncensored_ai_pc_unlocked_v3',
   followStorageKey: 'uncensored_ai_pc_follow_v2',
 } as const;
 
@@ -47,7 +47,7 @@ export function validatePastedPostUrl(input: string): PostValidationResult {
   if (!inputId) {
     return {
       valid: false,
-      reason: 'Enter a valid X post URL (e.g. https://x.com/Forhanvv/status/...).',
+      reason: 'Enter a valid X post URL (e.g. https://x.com/Forhanix/status/...).',
     };
   }
 
