@@ -60,7 +60,7 @@ export function CoinCaBanner() {
         {/* Left: Coin Identity & Status */}
         <div className="flex items-center gap-3 shrink-0">
           <img
-            src="/logo.jpg"
+            src="./logo.jpg"
             alt={`${COIN_CONFIG.ticker} logo`}
             width={40}
             height={40}

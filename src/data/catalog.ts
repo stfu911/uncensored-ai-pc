@@ -75,7 +75,7 @@ export const SITE_META = {
     displayName: 'awful',
     handle: '@itsawful911',
     profileUrl: 'https://x.com/itsawful911',
-    avatarSrc: '/awful-avatar.png',
+    avatarSrc: './awful-avatar.png',
     tags: ['gaming hacks', 'AI models explorer', 'Solo Dev'],
   },
 } as const;

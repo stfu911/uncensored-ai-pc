@@ -15,7 +15,7 @@ export const GATE_CONFIG = {
     displayName: 'Forha',
     handle: '@Forhanvv',
     url: 'https://x.com/Forhanvv',
-    avatar: '/forhanvv-avatar.jpg',
+    avatar: './forhanvv-avatar.jpg',
     bio: 'Follow @Forhanvv on X to unlock',
     verified: true,
   } as GateAccount,
