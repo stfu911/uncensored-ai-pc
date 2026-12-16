@@ -27,6 +27,7 @@ import { CreditSection } from './components/CreditSection';
 import { CoinCaBanner } from './components/CoinCaBanner';
 import { PlaybookSection } from './components/PlaybookSection';
 import { PcSpecScanner } from './components/PcSpecScanner';
+import { OnChainProofSection } from './components/OnChainProofSection';
 import { UnlockGate } from './components/UnlockGate';
 import { GATE_CONFIG } from './config/gateConfig';
 
@@ -198,6 +199,13 @@ export default function App() {
                 className="text-[#101214] hover:text-[#D92B12] transition-colors no-underline font-bold"
               >
                 Playbook &amp; Guides
+              </a>
+              <span className="text-[#C5CBC3]">/</span>
+              <a
+                href="#onchain"
+                className="text-[#15803D] hover:text-[#101214] transition-colors no-underline font-bold"
+              >
+                On-Chain Proof
               </a>
               <span className="text-[#C5CBC3]">/</span>
               <span className="inline-flex items-center gap-1.5 text-[#101214]">
@@ -553,6 +561,9 @@ export default function App() {
         {/* INTERACTIVE LOCAL UNCENSORED AI PLAYBOOK & FIELD GUIDES */}
         <PlaybookSection onSelectFilter={(filter) => setActiveFilter(filter)} />
 
+        {/* ON-CHAIN PROOF & ARWEAVE MANIFEST TRACKER (#onchain) */}
+        <OnChainProofSection />
+
         {/* Curator Credit Card for awful (@itsawful911) */}
         <section className="max-w-[1260px] mx-auto px-4 sm:px-7 pb-14">
           <CreditSection />
@@ -570,20 +581,20 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-4 font-mono-tech text-[12px] font-semibold">
             <a
-              href="https://arweave.net/vuIBDYPxz4jGLyd2HmT_OjbxPxZSvQ0iy2DJL8aU7PA"
+              href="https://turbo-gateway.com/vuIBDYPxz4jGLyd2HmT_OjbxPxZSvQ0iy2DJL8aU7PA"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#101214] text-[#FFFFFF] hover:bg-[#D92B12] transition-colors no-underline"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#101214] text-[#FFFFFF] hover:bg-[#16A34A] transition-colors no-underline"
               title="Permanent censorship-resistant Arweave Mainnet mirror (SHA-256: e2e69c9b6e21263b7423b83031fa9f3e97a22006237a84d7250f4a4f44fdac5d)"
             >
               <span className="w-2 h-2 rounded-full bg-[#4ADE80] inline-block" />
               <span>Arweave Mirror (Permanent)</span>
             </a>
             <a
-              href="https://arweave.net/psru7qLM323Sa8BHNUNuqRGQAVqHmA2vWAH7oNecwcU"
+              href="https://turbo-gateway.com/psru7qLM323Sa8BHNUNuqRGQAVqHmA2vWAH7oNecwcU"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#101214] hover:text-[#D92B12] transition-colors no-underline"
+              className="text-[#101214] hover:text-[#16A34A] transition-colors no-underline"
             >
               On-Chain Manifest (SHA-256)
             </a>
