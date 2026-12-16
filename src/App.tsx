@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
+  Cpu,
   Info,
   MagnifyingGlass,
   SealCheck,
@@ -25,6 +26,7 @@ import { CatalogCard } from './components/CatalogCard';
 import { CreditSection } from './components/CreditSection';
 import { CoinCaBanner } from './components/CoinCaBanner';
 import { PlaybookSection } from './components/PlaybookSection';
+import { PcSpecScanner } from './components/PcSpecScanner';
 import { UnlockGate } from './components/UnlockGate';
 import { GATE_CONFIG } from './config/gateConfig';
 
@@ -167,7 +169,7 @@ export default function App() {
             className="inline-flex items-center gap-2.5 text-[#101214] no-underline group shrink-0"
           >
             <img
-              src="/logo.jpg"
+              src="./logo.jpg"
               alt="Uncensored AI PC logo"
               width={32}
               height={32}
@@ -179,6 +181,15 @@ export default function App() {
           </a>
 
           <div className="flex items-center gap-3 sm:gap-5">
+            {unlocked && (
+              <a
+                href="#scanner"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] text-[#FFFFFF] border-2 border-[#101214] shadow-[2px_2px_0_#101214] font-mono-tech text-[11px] font-bold uppercase tracking-[0.06em] no-underline transition-colors shrink-0"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#DCFCE7] inline-block animate-pulse" />
+                <span>Scan My PC</span>
+              </a>
+            )}
             <div className="hidden md:flex items-center gap-4 font-mono-tech text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#4B525A]">
               <span>{CATALOG_STATS.total} picks</span>
               <span className="text-[#C5CBC3]">/</span>
@@ -265,6 +276,17 @@ export default function App() {
                     <ArrowDown size={17} weight="bold" aria-hidden="true" />
                   </span>
                 </SakugaButton>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById('scanner')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-[10px] bg-[#16A34A] hover:bg-[#15803D] text-[#FFFFFF] border-2 border-[#101214] shadow-[4px_4px_0_#101214] font-display text-[14.5px] font-black tracking-[-0.01em] cursor-pointer transition-colors"
+                >
+                  <Cpu size={17} weight="bold" aria-hidden="true" />
+                  <span>Scan My PC</span>
+                </button>
 
                 <SakugaButton
                   variant="secondary"
@@ -365,6 +387,22 @@ export default function App() {
             ))}
           </div>
         </div>
+
+        {/* GREEN PC SPEC SCANNER & MODEL SPEED MATCHER (#scanner) */}
+        <PcSpecScanner
+          onApplyTierFilter={(filterKey) => {
+            setActiveFilter(filterKey);
+            setSearchQuery('');
+            document.getElementById('list')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          onJumpToEntry={(code) => {
+            setActiveFilter('all');
+            setSearchQuery('');
+            window.setTimeout(() => {
+              document.getElementById(`pick-${code}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          }}
+        />
 
         {/* CATALOG SECTION (#list) */}
         <section

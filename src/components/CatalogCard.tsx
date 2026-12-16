@@ -104,7 +104,8 @@ export function CatalogCard({ entry, index, forceGuideOpen = false }: CatalogCar
 
   return (
     <article
-      className="spec-card card-enter flex flex-col justify-between p-5 sm:p-6"
+      id={`pick-${entry.code}`}
+      className="spec-card card-enter flex flex-col justify-between p-5 sm:p-6 scroll-mt-[84px]"
       style={{ animationDelay: `${Math.min(index, 10) * 32}ms` }}
       data-grp={entry.grp}
       data-kind={entry.kind}
