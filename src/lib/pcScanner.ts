@@ -181,17 +181,41 @@ function cleanGpuString(raw: string): string {
   return cleaned || raw;
 }
 
-async function probeWebGpu(): Promise<{ available: boolean; infoStr: string }> {
+const SPOOFED_GPU_REGEX = /^(brave|webkit\s*webgl|mozilla|generic|unknown|masked|mesa|angle\s*\(\s*brave)$/i;
+
+function isSpoofedGpuString(raw: string): boolean {
+  const s = cleanGpuString(raw).trim();
+  if (!s || s.length < 4) return true;
+  if (SPOOFED_GPU_REGEX.test(s)) return true;
+  if (/^brave\b/i.test(s)) return true;
+  return false;
+}
+
+async function probeWebGpu(): Promise<{ available: boolean; infoStr: string; maxBufferGb: number }> {
   try {
-    const navGpu = (navigator as unknown as { gpu?: { requestAdapter: () => Promise<{ info?: { vendor?: string; architecture?: string; description?: string; device?: string } } | null> } }).gpu;
-    if (!navGpu?.requestAdapter) return { available: false, infoStr: '' };
-    const adapter = await navGpu.requestAdapter();
-    if (!adapter) return { available: false, infoStr: '' };
-    const info = adapter.info;
-    const parts = [info?.description, info?.vendor, info?.architecture, info?.device].filter(Boolean);
-    return { available: true, infoStr: parts.join(' ').trim() };
+    type GpuAdapterLike = {
+      info?: { vendor?: string; architecture?: string; description?: string; device?: string };
+      requestAdapterInfo?: () => Promise<{ vendor?: string; architecture?: string; description?: string; device?: string }>;
+      limits?: { maxBufferSize?: number };
+    };
+    const navGpu = (navigator as unknown as {
+      gpu?: { requestAdapter: (opts?: { powerPreference?: string }) => Promise<GpuAdapterLike | null> };
+    }).gpu;
+    if (!navGpu?.requestAdapter) return { available: false, infoStr: '', maxBufferGb: 0 };
+    const adapter =
+      (await navGpu.requestAdapter({ powerPreference: 'high-performance' })) ||
+      (await navGpu.requestAdapter());
+    if (!adapter) return { available: false, infoStr: '', maxBufferGb: 0 };
+    const info = adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : undefined);
+    const parts = [info?.description, info?.vendor, info?.architecture, info?.device].filter(
+      (v): v is string => Boolean(v && !isSpoofedGpuString(v))
+    );
+    const maxBufferGb = adapter.limits?.maxBufferSize
+      ? Math.round((adapter.limits.maxBufferSize / (1024 ** 3)) * 10) / 10
+      : 0;
+    return { available: true, infoStr: parts.join(' ').trim(), maxBufferGb };
   } catch {
-    return { available: false, infoStr: '' };
+    return { available: false, infoStr: '', maxBufferGb: 0 };
   }
 }
 
@@ -226,11 +250,17 @@ export async function detectPcHardware(): Promise<DetectedHardware> {
     probeWebGpu(),
   ]);
 
-  const combinedRaw = [webglRaw, webgpu.infoStr].filter(Boolean).join(' | ');
-  const gpuCleaned = cleanGpuString(webglRaw || webgpu.infoStr || 'Unknown GPU');
+  const webglSpoofed = isSpoofedGpuString(webglRaw);
+  const isBraveShields =
+    /^brave$/i.test(cleanGpuString(webglRaw)) ||
+    Boolean((navigator as unknown as { brave?: unknown }).brave && webglSpoofed);
+
+  const realWebGl = webglSpoofed ? '' : webglRaw;
+  const combinedRaw = [realWebGl, webgpu.infoStr].filter(Boolean).join(' | ');
+  const gpuCleaned = cleanGpuString(realWebGl || webgpu.infoStr || '');
 
   // Match against GPU_DB
-  const matched = GPU_DB.find((g) => g.match.test(combinedRaw));
+  const matched = combinedRaw ? GPU_DB.find((g) => g.match.test(combinedRaw)) : undefined;
   if (matched) {
     const isGenericApple = matched.label === 'Apple Silicon GPU (Unified)';
     return {
@@ -247,15 +277,15 @@ export async function detectPcHardware(): Promise<DetectedHardware> {
       webGpuAvailable: webgpu.available,
       confidence: isGenericApple ? 'estimated' : 'exact',
       sourceNote: isGenericApple
-        ? 'Safari/Chrome masks exact Apple M-chip tier — adjust Unified RAM below if you have 24–64 GB.'
+        ? 'Safari/Chrome masks exact Apple M-chip tier — adjust Unified RAM above if you have 24–64 GB.'
         : 'Auto-detected locally via WebGL/WebGPU (nothing leaves your browser).',
     };
   }
 
-  // Fallback heuristics by vendor substring
+  // Fallback heuristics by vendor substring (or privacy-shielded browser like Brave Shields / Firefox resistFingerprinting)
   let vendor: GpuVendor = 'unknown';
-  let vramGb = 8;
-  let bandwidthGbs = 120;
+  let vramGb = webgpu.maxBufferGb >= 2 ? 8 : 8;
+  let bandwidthGbs = 280;
   let unifiedMemory = false;
 
   if (/nvidia|geforce|quadro/i.test(combinedRaw)) {
@@ -277,15 +307,25 @@ export async function detectPcHardware(): Promise<DetectedHardware> {
     bandwidthGbs = 55;
     unifiedMemory = true;
   } else {
-    vendor = 'cpu';
-    vramGb = 4;
-    bandwidthGbs = 45;
-    unifiedMemory = true;
+    vendor = isBraveShields ? 'unknown' : 'cpu';
+    vramGb = isBraveShields ? 8 : 4;
+    bandwidthGbs = isBraveShields ? 320 : 45;
+    unifiedMemory = !isBraveShields;
   }
 
+  const maskedLabel = isBraveShields
+    ? 'Hidden by Brave Shields'
+    : !gpuCleaned
+      ? 'Hidden by Browser Privacy'
+      : gpuCleaned;
+
+  const maskedNote = isBraveShields
+    ? 'Brave Shields blocks GPU fingerprinting (spoofs GPU as "Brave" & RAM as 4 GB). Pick your real GPU above in 1 click — or pause Shields for this site and click Re-Scan.'
+    : 'Your browser privacy settings hide your exact GPU name — pick your GPU or VRAM size above for exact tok/s.';
+
   return {
-    gpuRaw: combinedRaw || 'Masked by browser privacy settings',
-    gpuName: gpuCleaned === 'Unknown GPU' ? 'Browser Masked GPU (Pick Preset Below)' : gpuCleaned,
+    gpuRaw: combinedRaw || webglRaw || 'Masked by browser privacy settings',
+    gpuName: maskedLabel,
     vendor,
     vramGb,
     bandwidthGbs,
@@ -296,7 +336,7 @@ export async function detectPcHardware(): Promise<DetectedHardware> {
     os,
     webGpuAvailable: webgpu.available,
     confidence: 'estimated',
-    sourceNote: 'Your browser masks exact VRAM — pick your GPU or VRAM size below for exact tok/s.',
+    sourceNote: maskedNote,
   };
 }
 
