@@ -60,32 +60,42 @@ export function OnChainProofSection() {
   const handleLiveVerify = async () => {
     setVerifyState('checking');
     setVerifyDetail('');
-    try {
-      const res = await fetch(ONCHAIN_PROOF.turboManifestUrl, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = (await res.json()) as {
-        solanaCA?: string;
-        counts?: { total?: number };
-        verification?: { catalogSha256?: string };
-      };
-      const hashOk = json.verification?.catalogSha256 === ONCHAIN_PROOF.catalogSha256;
-      const caOk = json.solanaCA === ONCHAIN_PROOF.solanaCa;
-      const countOk = json.counts?.total === CATALOG_STATS.total;
-      if (hashOk && caOk && countOk) {
-        setVerifyState('verified');
-        setVerifyDetail(
-          `Verified live from Arweave Mainnet: ${json.counts?.total} entries, Solana CA & SHA-256 match 100%.`
-        );
-      } else {
+    const endpoints = [
+      `https://arweave.net/raw/${ONCHAIN_PROOF.manifestTxId}`,
+      `https://arweave.net/${ONCHAIN_PROOF.manifestTxId}`,
+    ];
+    let lastErr = 'network error';
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) {
+          lastErr = `HTTP ${res.status}`;
+          continue;
+        }
+        const json = (await res.json()) as {
+          solanaCA?: string;
+          counts?: { total?: number };
+          verification?: { catalogSha256?: string };
+        };
+        const hashOk = json.verification?.catalogSha256 === ONCHAIN_PROOF.catalogSha256;
+        const caOk = json.solanaCA === ONCHAIN_PROOF.solanaCa;
+        const countOk = json.counts?.total === CATALOG_STATS.total;
+        if (hashOk && caOk && countOk) {
+          setVerifyState('verified');
+          setVerifyDetail(
+            `Verified live from Arweave Mainnet: ${json.counts?.total} entries, Solana CA & SHA-256 match 100%.`
+          );
+          return;
+        }
         setVerifyState('error');
         setVerifyDetail('Manifest fetched, but field mismatch detected.');
+        return;
+      } catch (err) {
+        lastErr = err instanceof Error ? err.message : 'network error';
       }
-    } catch (err) {
-      setVerifyState('error');
-      setVerifyDetail(
-        `Could not reach gateway (${err instanceof Error ? err.message : 'network error'}). Open manifest link directly.`
-      );
     }
+    setVerifyState('error');
+    setVerifyDetail(`Could not reach Arweave gateway (${lastErr}). Open manifest link directly.`);
   };
 
   const totalBytes = ONCHAIN_PROOF.siteBytes + ONCHAIN_PROOF.manifestBytes;
