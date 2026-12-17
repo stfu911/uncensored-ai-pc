@@ -87,7 +87,10 @@ export function CoinCaBanner() {
           <span className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.1em] px-2 py-0.5 rounded-[5px] bg-[#D92B12] text-[#FFFFFF] shrink-0 select-none">
             CA
           </span>
-          <code className="cmd-scroll flex-1 overflow-x-auto whitespace-nowrap font-mono-tech text-[12px] sm:text-[12.5px] text-[#F3F4F1] py-0.5">
+          <code
+            title={isLive ? ca : undefined}
+            className="flex-1 min-w-0 truncate font-mono-tech text-[12px] sm:text-[12.5px] text-[#F3F4F1] py-0.5 select-all"
+          >
             {isLive ? ca : 'CA DROPPING SOON — STAY TUNED ON @itsawful911'}
           </code>
           <div className="shrink-0">

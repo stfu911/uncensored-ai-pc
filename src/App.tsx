@@ -161,34 +161,35 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-[100dvh] flex flex-col">
+    <div id="top" className="min-h-[100dvh] flex flex-col overflow-x-clip">
       {/* Top Single-Line Navigation Bar (<= 68px height) */}
       <header className="sticky top-0 z-30 h-[64px] bg-[#F3F4F1]/95 backdrop-blur-md border-b-2 border-[#101214]">
-        <div className="max-w-[1260px] mx-auto h-full px-4 sm:px-7 flex items-center justify-between gap-4">
+        <div className="max-w-[1260px] mx-auto h-full px-3 sm:px-7 flex items-center justify-between gap-2 sm:gap-4">
           <a
             href="#top"
-            className="inline-flex items-center gap-2.5 text-[#101214] no-underline group shrink-0"
+            className="inline-flex items-center gap-2 sm:gap-2.5 text-[#101214] no-underline group shrink-0 min-w-0"
           >
             <img
               src="./logo.jpg"
               alt="Uncensored AI PC logo"
               width={32}
               height={32}
-              className="w-8 h-8 rounded-[8px] object-cover border-2 border-[#101214] shadow-[2px_2px_0_#D92B12] shrink-0"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] object-cover border-2 border-[#101214] shadow-[2px_2px_0_#D92B12] shrink-0"
             />
-            <span className="font-display text-[15px] sm:text-[16px] font-black uppercase tracking-[-0.02em]">
+            <span className="font-display text-[13.5px] sm:text-[16px] font-black uppercase tracking-[-0.02em] truncate">
               {SITE_META.brand}
             </span>
           </a>
 
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex items-center gap-2 sm:gap-5 shrink-0">
             {unlocked && (
               <a
                 href="#scanner"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] text-[#FFFFFF] border-2 border-[#101214] shadow-[2px_2px_0_#101214] font-mono-tech text-[11px] font-bold uppercase tracking-[0.06em] no-underline transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] text-[#FFFFFF] border-2 border-[#101214] shadow-[2px_2px_0_#101214] font-mono-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.05em] no-underline transition-colors shrink-0"
               >
                 <span className="w-2 h-2 rounded-full bg-[#DCFCE7] inline-block animate-pulse" />
-                <span>Scan My PC</span>
+                <span className="sm:hidden">Scan PC</span>
+                <span className="hidden sm:inline">Scan My PC</span>
               </a>
             )}
             <div className="hidden md:flex items-center gap-4 font-mono-tech text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#4B525A]">
@@ -218,7 +219,8 @@ export default function App() {
               href={SITE_META.credit.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#FFFFFF] border-2 border-[#101214] shadow-[2px_2px_0_#D2D7D0] hover:shadow-[2px_2px_0_#D92B12] transition-shadow no-underline shrink-0"
+              aria-label={`Credit ${SITE_META.credit.handle}`}
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-full bg-[#FFFFFF] border-2 border-[#101214] shadow-[2px_2px_0_#D2D7D0] hover:shadow-[2px_2px_0_#D92B12] transition-shadow no-underline shrink-0"
             >
               <img
                 src={SITE_META.credit.avatarSrc}
@@ -227,7 +229,7 @@ export default function App() {
                 height={22}
                 className="w-[22px] h-[22px] rounded-full object-cover border border-[#101214]"
               />
-              <span className="font-mono-tech text-[11.5px] font-bold text-[#101214]">
+              <span className="hidden sm:inline font-mono-tech text-[11.5px] font-bold text-[#101214]">
                 {SITE_META.credit.handle}
               </span>
               <SealCheck size={14} weight="fill" className="text-[#D92B12]" aria-hidden="true" />
@@ -598,7 +600,7 @@ export default function App() {
             >
               On-Chain Manifest (SHA-256)
             </a>
-            <span className="text-[#C5CBC3]" aria-hidden="true">
+            <span className="hidden sm:inline text-[#C5CBC3]" aria-hidden="true">
               /
             </span>
             <a
@@ -609,7 +611,7 @@ export default function App() {
             >
               Credit: {SITE_META.credit.displayName} ({SITE_META.credit.handle})
             </a>
-            <span className="text-[#C5CBC3]" aria-hidden="true">
+            <span className="hidden sm:inline text-[#C5CBC3]" aria-hidden="true">
               /
             </span>
             <a

@@ -332,6 +332,17 @@ canvas.sakuga-fx-overlay {
   animation: card-reveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Clean touch-swipeable horizontal bars with zero clunky mobile scrollbar tracks */
+.cmd-scroll,
+.overflow-x-auto {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.cmd-scroll::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
