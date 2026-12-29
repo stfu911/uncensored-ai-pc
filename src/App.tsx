@@ -28,8 +28,6 @@ import { CoinCaBanner } from './components/CoinCaBanner';
 import { PlaybookSection } from './components/PlaybookSection';
 import { PcSpecScanner } from './components/PcSpecScanner';
 import { OnChainProofSection } from './components/OnChainProofSection';
-import { UnlockGate } from './components/UnlockGate';
-import { GATE_CONFIG } from './config/gateConfig';
 
 interface FilterPillProps {
   label: string;
@@ -103,27 +101,10 @@ function FilterPill({ label, count, active, onClick }: FilterPillProps) {
 }
 
 export default function App() {
-  const [unlocked, setUnlocked] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(GATE_CONFIG.storageKey) === 'true';
-    } catch {
-      return false;
-    }
-  });
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [vfxEnabled, setVfxEnabled] = useState(true);
   const [showAllGuides, setShowAllGuides] = useState(false);
-
-  const handleUnlock = () => {
-    try {
-      localStorage.setItem(GATE_CONFIG.storageKey, 'true');
-    } catch {
-      // ignore storage errors
-    }
-    setUnlocked(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   useEffect(() => {
     setSakugaVfxEnabled(vfxEnabled);
@@ -182,7 +163,6 @@ export default function App() {
           </a>
 
           <div className="flex items-center gap-2 sm:gap-5 shrink-0">
-            {unlocked && (
               <a
                 href="#scanner"
                 className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] text-[#FFFFFF] border-2 border-[#101214] shadow-[2px_2px_0_#101214] font-mono-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.05em] no-underline transition-colors shrink-0"
@@ -191,7 +171,6 @@ export default function App() {
                 <span className="sm:hidden">Scan PC</span>
                 <span className="hidden sm:inline">Scan My PC</span>
               </a>
-            )}
             <div className="hidden md:flex items-center gap-4 font-mono-tech text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#4B525A]">
               <span>{CATALOG_STATS.total} picks</span>
               <span className="text-[#C5CBC3]">/</span>
@@ -242,10 +221,6 @@ export default function App() {
         {/* OFFICIAL COIN / CA STRIP */}
         <CoinCaBanner />
 
-        {!unlocked ? (
-          <UnlockGate onUnlock={handleUnlock} />
-        ) : (
-        <>
         {/* HERO SECTION — Fits cleanly in 1440x900 desktop viewport */}
         <section className="max-w-[1260px] mx-auto px-4 sm:px-7 pt-6 sm:pt-8 lg:pt-9 pb-10 sm:pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -570,8 +545,6 @@ export default function App() {
         <section className="max-w-[1260px] mx-auto px-4 sm:px-7 pb-14">
           <CreditSection />
         </section>
-        </>
-        )}
       </main>
 
       {/* Footer */}
