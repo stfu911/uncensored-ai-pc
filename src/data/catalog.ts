@@ -63,9 +63,9 @@ export interface GpuTierOption {
 
 export const SITE_META = {
   brand: 'UNCENSORED AI',
-  checkedDate: 'Dec 16, 2026',
+  checkedDate: 'Dec 29, 2026',
   title: 'Uncensored AI for your PC',
-  lede: '54 verified open models, image/video/voice generators, and offline apps. Exact size, VRAM tier, copy-paste command, beginner install guide, and the catch for every pick.',
+  lede: '55 verified open models, image/video/voice generators, and offline apps. Exact size, VRAM tier, copy-paste command, beginner install guide, and the catch for every pick.',
   noteTitle: 'HOW TO READ',
   noteBody:
     'VRAM is for the Q4_K_M file with a normal context window. No dedicated GPU? Most text models also run from system RAM (just slower), and Apple Silicon Macs share Unified Memory directly as VRAM. Ollama and llama.cpp commands pull straight from Hugging Face.',
@@ -1286,6 +1286,28 @@ export const CATALOG_ENTRIES: CatalogEntry[] = [
     command: 'curl -fsSL https://raw.githubusercontent.com/51bodila/jailbreak-ai/main/install.sh | sh',
     copyLabel: 'Copy',
     url: 'https://github.com/51bodila/jailbreak-ai',
+  },
+  {
+    id: 55,
+    code: '55',
+    name: 'Huihui-Muse-Glimmer-1.5-30B-abliterated',
+    author: 'huihui-ai',
+    host: 'huggingface.co',
+    grp: 'model',
+    kind: 'abliterated',
+    kindLabel: 'ABLITERATED',
+    tier: 24,
+    bars: 4,
+    tierLabel: '24 GB',
+    summary: 'New abliterated local model from huihui-ai — runs offline on your PC',
+    sizePrimary: '30B',
+    sizeDetail: '15.7 GB at Q4',
+    needs: '24 GB VRAM, or system RAM on CPU (slower)',
+    catchText: 'New release — check the model page for context length and template before downloading.',
+    promptChar: '$',
+    command: 'llama-server --hf-repo huihui-ai/Huihui-Muse-Glimmer-1.5-30B-abliterated-GGUF --hf-file unsloth/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf',
+    copyLabel: 'Copy',
+    url: 'https://huggingface.co/huihui-ai/Huihui-Muse-Glimmer-1.5-30B-abliterated-GGUF',
   },
 ];
 

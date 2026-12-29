@@ -135,8 +135,8 @@ for (const m of await candidates()) {
   }),
 `;
   if (!DRY_RUN) {
-    catalog = catalog.replace(/\n\];\n\nexport interface FilterDefinition/, `\n${entry}];\n\nexport interface FilterDefinition`);
-    guides = guides.replace(/\n\};\s*$/, `\n${guide}};\n`);
+    catalog = catalog.replace(/\n\];\n\nexport interface FilterDefinition/, () => `\n${entry}];\n\nexport interface FilterDefinition`);
+    guides = guides.replace(/\n\};\s*$/, () => `\n${guide}};\n`);
   }
   added.push({ name, tier, kind: kind[1], id: m.id });
   addedCores.add(core);

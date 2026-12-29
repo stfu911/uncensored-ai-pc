@@ -866,4 +866,10 @@ export const INSTALL_GUIDES: Record<number, InstallGuide> = {
       },
     ],
   },
+  55: makeLlamaServerModelGuide({
+    modelName: 'Huihui-Muse-Glimmer-1.5-30B-abliterated',
+    runCmd: 'llama-server --hf-repo huihui-ai/Huihui-Muse-Glimmer-1.5-30B-abliterated-GGUF --hf-file unsloth/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf',
+    sizeNote: '15.7 GB',
+    hfSearch: 'Huihui-Muse-Glimmer-1.5-30B-abliterated',
+  }),
 };
