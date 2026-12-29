@@ -1,0 +1,36 @@
+name: Daily model scan (auto-add new uncensored models)
+on:
+  schedule:
+    - cron: '30 5 * * *' # 11:30 AM Asia/Dhaka daily
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: 'Days to look back'
+        default: '7'
+permissions:
+  contents: write
+concurrency: daily-model-scan
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - name: Scan Hugging Face for new matching models
+        env:
+          LOOKBACK_DAYS: ${{ inputs.lookback_days || '7' }}
+          SCAN_RESULT: /tmp/scan-result.txt
+        run: node scripts/daily-model-scan.mjs
+      - name: Build check + commit if models were added
+        run: |
+          if [ ! -s /tmp/scan-result.txt ]; then echo "No new models today."; exit 0; fi
+          npm ci
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/catalog.ts src/data/installGuides.ts index.html
+          git commit -m "Add new model(s): $(cat /tmp/scan-result.txt) (daily scan)"
+          git push
