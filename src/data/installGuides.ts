@@ -872,4 +872,22 @@ export const INSTALL_GUIDES: Record<number, InstallGuide> = {
     sizeNote: '15.7 GB',
     hfSearch: 'Huihui-Muse-Glimmer-1.5-30B-abliterated',
   }),
+  56: makeLlamaServerModelGuide({
+    modelName: 'NemoChonk-Nano-95B-A7B-Uncensored',
+    runCmd: 'llama-server --hf-repo AtomicChat/NemoChonk-Nano-95B-A7B-Uncensored-GGUF --hf-file NemoChonk-Nano-95B-A7B-Preview-Uncensored-Q4_K_M/NemoChonk-Nano-95B-A7B-Preview-Uncensored-Q4_K_M-00001-of-00002.gguf',
+    sizeNote: '32.0 GB',
+    hfSearch: 'NemoChonk-Nano-95B-A7B-Uncensored',
+  }),
+  57: makeLlamaServerModelGuide({
+    modelName: 'Huihui-Qwen4-35B-A3B-ZhStyle-MLFix-Merged-abliterated',
+    runCmd: 'llama-server --hf-repo huihui-ai/Huihui-Qwen4-35B-A3B-ZhStyle-MLFix-Merged-abliterated-GGUF --hf-file Q4_K_M/Qwen4-35B-A3B-ZhStyle-MLFix-Merged-Q4_K_M-00001-of-00002.gguf',
+    sizeNote: '20.0 GB',
+    hfSearch: 'Huihui-Qwen4-35B-A3B-ZhStyle-MLFix-Merged-abliterated',
+  }),
+  58: makeLlamaServerModelGuide({
+    modelName: 'Qwen4-35B-A3B-Uncensored-Unlooped',
+    runCmd: 'llama-server --hf-repo AtomicChat/Qwen4-35B-A3B-Uncensored-Unlooped-GGUF --hf-file Qwen4-35B-A3B-Unlooped-AD-Q4_K_M-00001-of-00002.gguf',
+    sizeNote: '24.5 GB',
+    hfSearch: 'Qwen4-35B-A3B-Uncensored-Unlooped',
+  }),
 };
